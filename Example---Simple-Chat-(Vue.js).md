@@ -100,3 +100,9 @@ channelClient.start();
 The `WebSocketChannelClient` class creates a connection to the server that maps data pushed by the server to the registered `dataEventHandler`.
 
 When the registered `VueDataEventHandler` instance receives new data, it maps the changes to a local data structure (mapping changes in table `chat_message` to array `self.chatMessages` in this specific case).  The magic of Vue.js then allows these changes to automatically rerender the HTML to display the changes immediately.
+
+## Try It
+
+1. In Visual Studio 2017, run the `Butterfly.Examples.SimpleChatServer` project
+1. Simulate two persons in a chat by opening `http://localhost:8080/examples/simple-chat/index.html` in two different browsers 
+1. Type and send chat messages to see the chat history properly synchronized between the two browsers
