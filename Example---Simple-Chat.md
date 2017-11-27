@@ -85,9 +85,9 @@ Let's review the following chunk of code in `index.js` that handles receiving pu
 // Create channel to server and handle data events
 let channelClient = new WebSocketChannelClient({
     userId: self.myUserId,
-    dataEventHandler: new VueDataEventHandler({
-        vueArrayMapping: {
-            chat_message: self.chatMessages,
+    dataEventHandler: new ArrayDataEventHandler({
+        arrayMapping: {
+            chat_message: chatMessages,
         }
     }),
     onStatusChange: function (value) {
@@ -99,7 +99,7 @@ channelClient.start();
 
 The `WebSocketChannelClient` class creates a connection to the server that maps data pushed by the server to the registered `dataEventHandler`.
 
-When the registered `VueDataEventHandler` instance receives new data, it maps the changes to a local data structure (mapping changes in table `chat_message` to array `self.chatMessages` in this specific case).  The magic of Vue.js then allows these changes to automatically rerender the HTML to display the changes immediately.
+When the registered `VueDataEventHandler` instance receives new data, it maps the changes to a local data structure (mapping changes in table `chat_message` to array `chatMessages` in this specific case).  The magic of Vue/Angular then allows these changes to automatically rerender the HTML to display the changes immediately.
 
 ## Try It
 
