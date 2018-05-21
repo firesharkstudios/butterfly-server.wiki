@@ -97,10 +97,10 @@ database.DeleteAndCommitAsync<string>("employee", "123");
 ```cs
 // If either INSERT fails, neither INSERT will be saved
 using (ITransaction transaction = await database.BeginTransactionAsync()) {
-	string departmentId = transaction.InsertAsync("department", new {
+	string departmentId = transaction.InsertAsync<string>("department", new {
 		name = "Sales"
 	});
-	string employeeId = transaction.InsertAsync("employee", new {
+	string employeeId = transaction.InsertAsync<string>("employee", new {
 		name = "Jim Smith",
 		department_id = departmentId,
 	});
