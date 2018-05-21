@@ -24,6 +24,15 @@ using (DynamicViewSet dynamicViewSet = database.CreateDynamicViewSet(
 	// INSERT event to be echoed to the console
 	database.InsertAndCommitAsync("employee", new {
 		name = "Joe Smith",
+		department_id = "123",
+	});
+
+	// This will NOT cause a new DataEventTransaction to
+	// be printed to the console because this INSERT
+	// does not change the DynamicView results above
+	database.InsertAndCommitAsync("employee", new {
+		name = "Joe Smith",
+		department_id = "456",
 	});
 }
 ```
