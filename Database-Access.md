@@ -46,9 +46,12 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", n
 });
 
 // Executes WHERE department_id IS NOT NULL
-Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
-	did = (string)null
-});
+Dictionary<string, object>[] rows = await database.SelectRowsAsync(
+	"SELECT * employee WHERE department_id!=@did", 
+	new {
+		did = (string)null
+	}
+);
 
 // Executes WHERE department_id IN ('123', '456')
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
@@ -56,9 +59,12 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", n
 });
 
 // Executes WHERE department_id NOT IN ('123', '456')
-Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
-	did = new string[] { "123", "456"}
-});
+Dictionary<string, object>[] rows = await database.SelectRowsAsync(
+	"SELECT * employee WHERE department_id!=@did", 
+	new {
+		did = new string[] { "123", "456"}
+	}
+);
 
 ```
 
