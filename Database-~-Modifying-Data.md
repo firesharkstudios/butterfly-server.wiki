@@ -79,7 +79,8 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 ```cs
 // Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
 // if INSERTing on an account table
-database.SetDefaultValue("id", 
+database.SetDefaultValue(
+            "id", 
             tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}"
 );
 
@@ -90,7 +91,9 @@ database.SetDefaultValue("created_at", tableName => DateTime.Now.ToUnixTimestamp
 database.SetOverrideValue("updated_at", tableName => DateTime.Now.ToUnixTimestamp());
 
 // Remap any DateTime values to UNIX timestamp format
-database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<DateTime>(dateTime => dateTime.ToUnixTimestamp()));
+database.AddInputPreprocessor(
+            BaseDatabase.RemapTypeInputPreprocessor<DateTime>(dateTime => dateTime.ToUnixTimestamp())
+);
 
 // Remap any $NOW$ values to the current UNIX timestamp
 database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<string>(
