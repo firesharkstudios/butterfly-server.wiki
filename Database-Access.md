@@ -70,7 +70,7 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync(
 
 # Modifying Data
 
-## Single Insert
+## Executing Atomic Inserts, Updates, and Deletes
 
 ```cs
 // Execute a single INSERT and return the value of the primary key
@@ -91,6 +91,20 @@ database.InsertAndCommitAsync<string>("employee", new {
 // this deletes the matching record
 database.UpdateAndCommitAsync<string>("employee", "123");
 
+```
+## Executing Transactions
+
+```cs
+using (ITransaction transaction = await database.BeginTransactionAsync()) {
+	string departmentId = transaction.InsertAsync("department", new {
+		name = "Sales"
+	});
+	string employeeId = transaction.InsertAsync("employee", new {
+		name = "Jim Smith",
+		department_id = departmentId,
+	});
+	await transaction.CommitAsync();
+}
 ```
 
 ## Single Update
