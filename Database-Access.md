@@ -109,24 +109,26 @@ using (ITransaction transaction = await database.BeginTransactionAsync()) {
 ```
 ## Synchronizing Data
 
-You can let Butterfly figure out the right INSERT, UPDATE, and DELETE statements to execute to synchronize a collection with a database...
+Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and DELETE statements to synchronize two collections (often to synchronize an existing set of records to match a new set of records)...
 
 ```cs
 // Assumes an *article_tag* table with an *article_id* and *tag_name* fields
 public async Task SynchronizeTag(string articleId, string[] newTagNames) {
-	// First create an existingRecords and newRecords arrays with the same fields in each
+	// First, create the existingRecords from the database
 	Dict[] existingRecords = database.SelectRowsAsync(
 		"SELECT article_id, tag_name FROM article_tag WHERE article_id=@articleId, 
 		new {
 			articleId
 		}
 	);
+
+	// Next, create the newRecords collection from the newTagNames parameter
 	Dict[] newRecords = newTagNames.Select(x => new Dictionary<string, object> {
 		{ "article_id", articleId },
 		{ "tag_name", x },
 	});
 
-	// Next, let Butterfly execute the right INSERT, UPDATE, and DELETE statements to make
+	// Now, execute the right INSERT, UPDATE, and DELETE statements to make
 	// the newRecords collection match the existingRecords collection
 	using (ITransaction transaction = database.BeginTransactionAsync()) {
 		bool changed = await transaction.SynchronizeAsync(
