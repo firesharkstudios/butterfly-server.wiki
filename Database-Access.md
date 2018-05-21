@@ -73,11 +73,24 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync(
 ## Single Insert
 
 ```cs
+// Execute a single INSERT and return the value of the primary key
 string id = database.InsertAndCommitAsync<string>("employee", new {
 	first_name = "Jim",
 	last_name = "Smith",
 	balance = 0.0f,
 });
+
+// Assuming the employee table has a unique index on the id field, 
+// this updates the balance field on the matching record
+database.InsertAndCommitAsync<string>("employee", new {
+	id = "123",
+	balance = 0.0f,
+});
+
+// Assuming the employee table has a unique index on the id field, 
+// this deletes the matching record
+database.UpdateAndCommitAsync<string>("employee", "123");
+
 ```
 
 ## Single Update
