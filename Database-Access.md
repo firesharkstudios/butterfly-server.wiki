@@ -68,10 +68,23 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync(
 
 ```
 
-# Inserting Data
+# Modifying Data
 
-# Updating Data
+## Single Insert
 
-# Deleting Data
+```cs
+string id = database.InsertAndCommitAsync<string>("employee", new {
+	first_name = "Jim",
+	last_name = "Smith",
+	balance = 0.0f,
+});
+```
 
-# Synchronizing Data
+## Single Update
+
+## Single Delete
+
+## Transactions
+
+## Synchronizing Data
+
