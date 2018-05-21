@@ -82,14 +82,14 @@ string id = database.InsertAndCommitAsync<string>("employee", new {
 
 // Assuming the employee table has a unique index on the id field, 
 // this updates the balance field on the matching record
-database.InsertAndCommitAsync<string>("employee", new {
+database.UpdateAndCommitAsync<string>("employee", new {
 	id = "123",
 	balance = 0.0f,
 });
 
 // Assuming the employee table has a unique index on the id field, 
 // this deletes the matching record
-database.UpdateAndCommitAsync<string>("employee", "123");
+database.DeleteAndCommitAsync<string>("employee", "123");
 
 ```
 ## Executing Transactions
