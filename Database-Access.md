@@ -113,7 +113,7 @@ Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and D
 
 ```cs
 // Assumes an article_tag table with article_id and tag_name fields
-public async Task SynchronizeTag(string articleId, string[] newTagNames) {
+public async Task SynchronizeTag(string articleId, string[] tagNames) {
 	// First, create the existingRecords from the database
 	Dict[] existingRecords = database.SelectRowsAsync(
 		@"SELECT article_id, tag_name 
@@ -124,8 +124,8 @@ public async Task SynchronizeTag(string articleId, string[] newTagNames) {
 		}
 	);
 
-	// Next, create the newRecords collection from the newTagNames parameter
-	Dict[] newRecords = newTagNames.Select(x => new Dictionary<string, object> {
+	// Next, create the newRecords collection from the tagNames parameter
+	Dict[] newRecords = tagNames.Select(x => new Dictionary<string, object> {
 		{ "article_id", articleId },
 		{ "tag_name", x },
 	});
