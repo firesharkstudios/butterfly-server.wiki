@@ -70,7 +70,7 @@ Dictionary<string, object>[] rows = await database.SelectRowsAsync(
 
 # Modifying Data
 
-## Executing Atomic Inserts, Updates, and Deletes
+## Atomic Inserts, Updates, and Deletes
 
 ```cs
 // Execute a single INSERT and return the value of the primary key
@@ -92,7 +92,7 @@ database.UpdateAndCommitAsync<string>("employee", new {
 database.DeleteAndCommitAsync<string>("employee", "123");
 
 ```
-## Executing Transactions
+## Transactions
 
 ```cs
 // If either INSERT fails, neither INSERT will be saved
@@ -107,7 +107,7 @@ using (ITransaction transaction = await database.BeginTransactionAsync()) {
 	await transaction.CommitAsync();
 }
 ```
-## Synchronizing Data
+## Synchronizing
 
 Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and DELETE statements to synchronize two collections (often to synchronize an existing set of records to match a new set of records)...
 
