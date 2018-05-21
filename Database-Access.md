@@ -1,0 +1,69 @@
+# Selecting Data
+
+## Select Parameters
+
+Data can be retrieved by calling IDatabase.SelectRowsAsync() as follows...
+
+```cs
+var sql1 = "employee"; // SELECT statement is auto generated
+var sql2 = "SELECT * FROM employee"; // WHERE statement is auto generated 
+var sql3 = "SELECT * FROM employee WHERE id=@id"; // Specify exact SELECT statement
+
+var vars1 = "123"; // Can specify just the primary key value
+var vars2 = new { id = "123" }; // Can specify parameters using an anonymous type
+var vars3 = new Dictionary<string, object> { { "id", "123" } }; // Can specify parameters using a Dictionary
+ 
+// Any combination of sql1/sql2/sql3 and vars1/vars2/vars3 would yield identical results
+Dictionary<string, object>[] rows = await database.SelectAsync(sql1, vars1);
+```
+## Select Variants
+
+Retrieve multiple rows, a single row, or a single value...
+
+```cs
+// Retrieve multiple rows
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * FROM employee");
+
+// Retrieve a single row by passing 
+Dictionary<string, object> row = await database.SelectRowAsync("SELECT * FROM employee", "123")
+
+// Retrieve a single value
+string name = await database.SelectValueAsync<string>("SELECT name FROM employee", "123")
+```
+## Smart WHERE Clauses
+
+```cs
+// Executes WHERE department_id = '123'
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
+department_id = "123"
+});
+
+// Executes WHERE department_id IS NULL
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
+department_id = (string)null
+});
+
+// Executes WHERE department_id IS NOT NULL
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
+did = (string)null
+});
+
+// Executes WHERE department_id IN ('123', '456')
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
+department_id = new string[] { "123", "456"}
+});
+
+// Executes WHERE department_id NOT IN ('123', '456')
+Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
+did = new string[] { "123", "456"}
+});
+
+```
+
+# Inserting Data
+
+# Updating Data
+
+# Deleting Data
+
+# Synchronizing Data
