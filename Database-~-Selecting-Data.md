@@ -1,6 +1,4 @@
-# Selecting Data
-
-## Select Parameters
+# Select Parameters
 
 Call *IDatabase.SelectRowsAsync()* with alternative values for the *sql* parameter and alternative values for the *vars* parameter...
 
@@ -16,7 +14,7 @@ var vars3 = new Dictionary<string, object> { { "id", "123" } }; // Can specify p
 // Any combination of sql1/sql2/sql3 and vars1/vars2/vars3 would yield identical results
 Dictionary<string, object>[] rows = await database.SelectAsync(sql1, vars1);
 ```
-## Select Variants
+# Select Variants
 
 Retrieve multiple rows, a single row, or a single value...
 
@@ -30,7 +28,7 @@ Dictionary<string, object> row = await database.SelectRowAsync("SELECT * FROM em
 // Retrieve a single value
 string name = await database.SelectValueAsync<string>("SELECT name FROM employee", "123")
 ```
-## Smart WHERE Clauses
+# Smart WHERE Clauses
 
 The WHERE clause will be auto-generated or rewritten in specific scenarios...
 
