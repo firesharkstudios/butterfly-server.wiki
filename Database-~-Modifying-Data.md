@@ -79,8 +79,8 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 Can be defined globally or per table...
 
 ```cs
-// Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
-// if INSERTing on an account table
+// Add an id field to all INSERTs with values like at_58b5fff4-322b-4fe8-b45d-386dac7a79f9
+// if INSERTing on an auth_token table
 database.SetDefaultValue(
             "id", 
             tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}"
