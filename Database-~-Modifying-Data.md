@@ -79,7 +79,9 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 ```cs
 // Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
 // if INSERTing on an account table
-database.SetDefaultValue("id", tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}");
+database.SetDefaultValue("id", 
+            tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}"
+);
 
 // Add a created_at field to all INSERTS with the current time
 database.SetDefaultValue("created_at", tableName => DateTime.Now.ToUnixTimestamp());
