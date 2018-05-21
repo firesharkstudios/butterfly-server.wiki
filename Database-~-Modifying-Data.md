@@ -74,9 +74,9 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 }
 ```
 
-# Tips and Tricks
+# Default Values
 
-You can setup *Default Values*, *Override Values*, and *Input Pre-Processors* globally or per table...
+Can be defined globally or per table...
 
 ```cs
 // Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
@@ -88,10 +88,22 @@ database.SetDefaultValue(
 
 // Add a created_at field to all INSERTS with the current time
 database.SetDefaultValue("created_at", tableName => DateTime.Now.ToUnixTimestamp());
+```
 
+# Override Values
+
+Can be defined globally or per table...
+
+```cs
 // Add a updated_at field to all INSERTs and UPDATEs with the current time
 database.SetOverrideValue("updated_at", tableName => DateTime.Now.ToUnixTimestamp());
+```
 
+# Input Preprocessors
+
+Can be defined globally or per table...
+
+```cs
 // Remap any DateTime values to UNIX timestamp format
 database.AddInputPreprocessor(
             BaseDatabase.RemapTypeInputPreprocessor<DateTime>(dateTime => dateTime.ToUnixTimestamp())
