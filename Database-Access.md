@@ -109,7 +109,7 @@ using (ITransaction transaction = await database.BeginTransactionAsync()) {
 ```
 ## Synchronizing
 
-Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and DELETE statements to synchronize two collections (often to synchronize an existing set of records to match a new set of records)...
+Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and DELETE statements to synchronize two collections...
 
 ```cs
 // Assumes an article_tag table with article_id and tag_name fields
