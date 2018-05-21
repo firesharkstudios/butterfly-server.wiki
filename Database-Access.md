@@ -112,7 +112,7 @@ using (ITransaction transaction = await database.BeginTransactionAsync()) {
 Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and DELETE statements to synchronize two collections (often to synchronize an existing set of records to match a new set of records)...
 
 ```cs
-// Assumes an *article_tag* table with an *article_id* and *tag_name* fields
+// Assumes an article_tag table with article_id and tag_name fields
 public async Task SynchronizeTag(string articleId, string[] newTagNames) {
 	// First, create the existingRecords from the database
 	Dict[] existingRecords = database.SelectRowsAsync(
