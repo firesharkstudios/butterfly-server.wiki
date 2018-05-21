@@ -2,7 +2,7 @@
 
 ## Select Parameters
 
-Data can be retrieved by calling IDatabase.SelectRowsAsync() as follows...
+Data can be retrieved by calling IDatabase.SelectRowsAsync() with alternative values for the `sql` parameter and alternative values for the `vars` parameter...
 
 ```cs
 var sql1 = "employee"; // SELECT statement is auto generated
