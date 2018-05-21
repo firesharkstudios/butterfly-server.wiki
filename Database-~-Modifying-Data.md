@@ -105,9 +105,9 @@ Can be defined globally or per table...
 
 ```cs
 // Remap any DateTime values to UNIX timestamp format
-database.AddInputPreprocessor(
-            BaseDatabase.RemapTypeInputPreprocessor<DateTime>(dateTime => dateTime.ToUnixTimestamp())
-);
+database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<DateTime>(
+            dateTime => dateTime.ToUnixTimestamp()
+));
 
 // Remap any $NOW$ values to the current UNIX timestamp
 database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<string>(
