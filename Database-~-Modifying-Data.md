@@ -104,7 +104,7 @@ database.SetOverrideValue("updated_at", tableName => DateTime.Now.ToUnixTimestam
 Can be defined globally or per table...
 
 ```cs
-// Remap any DateTime values to UNIX timestamp format
+// Remap any DateTime values to UNIX timestamp values
 database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<DateTime>(
             dateTime => dateTime.ToUnixTimestamp()
 ));
