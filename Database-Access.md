@@ -32,7 +32,7 @@ string name = await database.SelectValueAsync<string>("SELECT name FROM employee
 ```
 ## Smart WHERE Clauses
 
-The WHERE clause be auto-generated or rewritten in specific scenarios...
+The WHERE clause will be auto-generated or rewritten in specific scenarios...
 
 ```cs
 // Executes WHERE department_id = '123'
