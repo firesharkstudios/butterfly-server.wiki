@@ -1,4 +1,0 @@
-* Selects
-* Inserts
-* Updates
-* Deletes
