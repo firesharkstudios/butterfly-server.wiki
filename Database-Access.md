@@ -116,7 +116,7 @@ Use *ITransaction.SynchronizeAsync* to determine the right INSERT, UPDATE, and D
 public async Task SynchronizeTag(string articleId, string[] newTagNames) {
 	// First, create the existingRecords from the database
 	Dict[] existingRecords = database.SelectRowsAsync(
-		"SELECT article_id, tag_name FROM article_tag WHERE article_id=@articleId, 
+		"SELECT article_id, tag_name FROM article_tag WHERE article_id=@articleId,
 		new {
 			articleId
 		}
