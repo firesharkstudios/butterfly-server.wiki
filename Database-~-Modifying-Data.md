@@ -74,7 +74,9 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 }
 ```
 
-# Default values, Override Values, and Input Preprocessors
+# Tips and Tricks
+
+You can setup *Default Values*, *Override Values*, and *Input Pre-Processors* globally or per table...
 
 ```cs
 // Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
