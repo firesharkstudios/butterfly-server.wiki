@@ -24,7 +24,7 @@ Retrieve multiple rows, a single row, or a single value...
 // Retrieve multiple rows
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * FROM employee");
 
-// Retrieve a single row by passing 
+// Retrieve a single row 
 Dictionary<string, object> row = await database.SelectRowAsync("SELECT * FROM employee", "123")
 
 // Retrieve a single value
