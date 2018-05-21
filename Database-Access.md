@@ -137,7 +137,10 @@ public async Task SynchronizeTag(string articleId, string[] newTagNames) {
 			"article_tag", 
 			existingRecords, 
 			newRecords, 
-			existingRecord => existingRecord.GetAs("id", (string)null)
+			existingRecord => new Dictionary<string, object> {
+				article_id = existingRecord.GetAs("article_id", (string)null),
+				tag_name = existingRecord.GetAs("tag_name", (string)null),
+			},
 		);
 	}
 }
