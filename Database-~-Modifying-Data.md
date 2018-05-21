@@ -73,3 +73,28 @@ public async Task SynchronizeTag(string articleId, string[] tagNames) {
 	}
 }
 ```
+
+# Default values, Override Values, and Input Preprocessors
+
+```cs
+// Add an id field to all INSERTs with values like a_58b5fff4-322b-4fe8-b45d-386dac7a79f9
+// if INSERTing on an account table
+database.SetDefaultValue("id", tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}");
+
+// Add a created_at field to all INSERTS with the current time
+database.SetDefaultValue("created_at", tableName => DateTime.Now.ToUnixTimestamp());
+
+// Add a updated_at field to all INSERTs and UPDATEs with the current time
+database.SetOverrideValue("updated_at", tableName => DateTime.Now.ToUnixTimestamp());
+
+// Remap any DateTime values to UNIX timestamp format
+database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<DateTime>(dateTime => dateTime.ToUnixTimestamp()));
+
+// Remap any $NOW$ values to the current UNIX timestamp
+database.AddInputPreprocessor(BaseDatabase.RemapTypeInputPreprocessor<string>(
+            text => text=="$NOW$" ? DateTime.Now.ToUnixTimestamp().ToString() : text
+));
+
+// Remap any $UPDATE_AT$ values to be the same value as the updated_at field
+database.AddInputPreprocessor(BaseDatabase.CopyFieldValue("$UPDATED_AT$", "updated_at"));
+```
