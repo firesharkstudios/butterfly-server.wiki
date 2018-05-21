@@ -37,27 +37,27 @@ The WHERE clause be auto-generated or rewritten in specific scenarios...
 ```cs
 // Executes WHERE department_id = '123'
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
-department_id = "123"
+	department_id = "123"
 });
 
 // Executes WHERE department_id IS NULL
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
-department_id = (string)null
+	department_id = (string)null
 });
 
 // Executes WHERE department_id IS NOT NULL
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
-did = (string)null
+	did = (string)null
 });
 
 // Executes WHERE department_id IN ('123', '456')
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("employee", new {
-department_id = new string[] { "123", "456"}
+	department_id = new string[] { "123", "456"}
 });
 
 // Executes WHERE department_id NOT IN ('123', '456')
 Dictionary<string, object>[] rows = await database.SelectRowsAsync("SELECT * employee WHERE department_id!=@did", new {
-did = new string[] { "123", "456"}
+	did = new string[] { "123", "456"}
 });
 
 ```
