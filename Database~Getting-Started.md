@@ -1,3 +1,7 @@
+# Overview
+
+*Butterfly.Core.Database* is normally used with the other Butterfly packages to create a complete backend for Single Page Applications; however, *Butterfly.Core.Database* can also be used by itself to 
+
 # Installing
 
 Install NuGet packages...
