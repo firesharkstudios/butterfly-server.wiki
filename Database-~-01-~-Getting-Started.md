@@ -43,9 +43,12 @@ namespace ConsoleApp1 {
             );
 
             // Insert a new employee
-            string employeeId = await database.InsertAndCommitAsync<string>("employee", new {
-                name = "Jim Smith"
-            });
+            string employeeId = await database.InsertAndCommitAsync<string>(
+                "employee", 
+                new {
+                    name = "Jim Smith"
+                }
+            );
 
             // Retrieve a list of employees and print each to console like...
             //     employee=id:e_a12f65e2-a278-44ba-8910-9982486937c8,name:Jim Smith,created_at:1526989197,updated_at:1526989197
