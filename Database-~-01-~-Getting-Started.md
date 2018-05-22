@@ -74,7 +74,8 @@ namespace ConsoleApp1 {
         //          PRIMARY KEY(id)
         //      );
         //
-        // This db.sql should be included in the project and have Build Action set to Embedded Resource
+        // This db.sql should be included in the project and have 
+        // Build Action set to Embedded Resource
         //
         static async Task<IDatabase> CreateMemoryDatabase() {
             IDatabase database = new Butterfly.Core.Database.Memory.MemoryDatabase();
@@ -82,8 +83,9 @@ namespace ConsoleApp1 {
             return database;
         }
 
-        // A MySqlDatabase instance will use the provided connect string to connect to the MySQL
-        // database and read the existing schema from the database.  Execute this once on the database...
+        // A MySqlDatabase instance will use the provided connect string
+        // to connect to the MySQL database and read the existing schema 
+        // from the database.  Execute this once on the database...
         //
         //      CREATE TABLE employee (
         //          id VARCHAR(50) NOT NULL,
