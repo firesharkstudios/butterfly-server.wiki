@@ -1,4 +1,4 @@
-# Butterfly.Core.Channel
+# Channel
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Channel~Getting-Started)
 
