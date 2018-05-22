@@ -57,8 +57,7 @@ namespace ConsoleApp1 {
             //     updated_at: 1526989617
             Dict[] employees = await database.SelectRowsAsync("employee");
             foreach (var employee in employees) {                
-                var text = string.Join(",", employee.Select(x => $"{x.Key}:{x.Value}"));
-                Debug.WriteLine($"employee={text}");
+                Debug.WriteLine($"employee={employee.ToString(":","\n")}");
             }
         }
 
