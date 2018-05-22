@@ -51,7 +51,10 @@ namespace ConsoleApp1 {
             );
 
             // Retrieve a list of employees and print each to console like...
-            //     employee=id:e_a12f65e2-a278-44ba-8910-9982486937c8,name:Jim Smith,created_at:1526989197,updated_at:1526989197
+            //     employee = id:e_ba8704e3-d18c-49a5-b98c-2d39adeaa7f0
+            //     name:Jim Smith
+            //     created_at: 1526989617
+            //     updated_at: 1526989617
             Dict[] employees = await database.SelectRowsAsync("employee");
             foreach (var employee in employees) {                
                 var text = string.Join(",", employee.Select(x => $"{x.Key}:{x.Value}"));
