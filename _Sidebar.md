@@ -2,6 +2,8 @@
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Channel~Getting-Started)
 
+[ API Documentation ](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycorechannel-namespace)
+
 # Database
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Getting-Started)
