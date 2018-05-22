@@ -7,10 +7,10 @@
 Install NuGet packages...
 
 ```
-# Includes an in memory database implementation of Butterfly.Core.Database
+# Includes an in memory database implementation of Butterfly.Core.WebApi
 nuget install Butterfly.Core
 
-# If you want a MySql implementation of Butterfly.Core.Database
+# If you want an EmbedIO implementation of Butterfly.Core.WebApi
 nuget install Butterfly.EmbedIO
 ```
 
