@@ -1,3 +1,7 @@
+# Overview
+
+*Butterfly.Core.WebApi* is normally used with the other Butterfly packages to create a complete backend for Single Page Applications; however, *Butterfly.Core.WebApi* can also be used by itself to define a RESTful API.
+
 # Installing
 
 Install NuGet packages...
