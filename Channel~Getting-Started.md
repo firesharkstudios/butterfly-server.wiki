@@ -37,6 +37,3 @@ namespace ConsoleApp3 {
     }
 }
 ```
-# API Documentation
-
-See the [API Documentation](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycorechannel-namespace) for more details
