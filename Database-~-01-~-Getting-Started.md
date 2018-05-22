@@ -10,7 +10,7 @@ nuget install Butterfly.Core
 nuget install Butterfly.MySql
 ```
 
-# Sample
+# Sample Code
 
 ```cs
 using System;
@@ -100,3 +100,6 @@ namespace ConsoleApp1 {
     }
 }
 ```
+# API Documentation
+
+See [here](https://firesharkstudios.github.io/Butterfly-SPA-Backend/Butterfly.Core#butterflycoredatabase-namespace)
