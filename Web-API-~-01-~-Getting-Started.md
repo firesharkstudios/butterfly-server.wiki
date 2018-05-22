@@ -20,7 +20,7 @@ using Butterfly.EmbedIO;
 
 using Dict = System.Collections.Generic.Dictionary<string, object>;
 
-namespace ConsoleApp2 {
+namespace ConsoleApp1 {
     class Program {
         static void Main(string[] args) {
             // Listen for HTTP requests on port 8000
