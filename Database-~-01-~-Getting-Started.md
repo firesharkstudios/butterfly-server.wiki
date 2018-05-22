@@ -54,7 +54,8 @@ namespace ConsoleApp1 {
             //     employee=id:e_a12f65e2-a278-44ba-8910-9982486937c8,name:Jim Smith,created_at:1526989197,updated_at:1526989197
             Dict[] employees = await database.SelectRowsAsync("employee");
             foreach (var employee in employees) {                
-                Debug.WriteLine($"employee={string.Join(",", employee.Select(x => $"{x.Key}:{x.Value}"))}");
+                var text = string.Join(",", employee.Select(x => $"{x.Key}:{x.Value}"));
+                Debug.WriteLine($"employee={text}");
             }
         }
 
