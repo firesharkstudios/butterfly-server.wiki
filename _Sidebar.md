@@ -14,6 +14,8 @@
 
 [ Dynamic Views ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Dynamic-Views)
 
+[ API Documentation ](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycoredatabase-namespace)
+
 # Web API
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Web-API~Getting-Started)
