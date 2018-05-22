@@ -32,9 +32,15 @@ namespace ConsoleApp1 {
             //IDatabase database = CreateMySqlDatabase();
 
             // Setup default and override values
-            database.SetDefaultValue("id", tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}");
-            database.SetDefaultValue("created_at", tableName => DateTime.Now.ToUnixTimestamp());
-            database.SetOverrideValue("updated_at", tableName => DateTime.Now.ToUnixTimestamp());
+            database.SetDefaultValue("id", 
+                tableName => $"{tableName.Abbreviate()}_{Guid.NewGuid().ToString()}"
+            );
+            database.SetDefaultValue("created_at", 
+                tableName => DateTime.Now.ToUnixTimestamp()
+            );
+            database.SetOverrideValue("updated_at", 
+                tableName => DateTime.Now.ToUnixTimestamp()
+            );
 
             // Insert a new employee
             string employeeId = await database.InsertAndCommitAsync<string>("employee", new {
