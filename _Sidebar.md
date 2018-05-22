@@ -10,4 +10,4 @@
 
 # Web API
 
-[ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Web-API-Getting-Started)
+[ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Web-API~Getting-Started)
