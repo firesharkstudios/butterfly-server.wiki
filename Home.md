@@ -2,7 +2,7 @@ Welcome to the Butterfly Framework wiki!
 
 # Butterfly.Database
 
-Provides a simple means to select data, change data, and subscribe to data change events in a database...
+Select data, change data, and subscribe to data change events in a database...
 
 [Getting Started](https://github.com/firesharkstudios/Butterfly/wiki/Database-~-01-~-Getting-Started)
 
