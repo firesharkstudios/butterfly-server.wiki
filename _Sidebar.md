@@ -1,13 +1,13 @@
 # Database
 
-[ Database - Getting Started ]()
+[ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Getting-Started)
 
-[[ Selecting Data ]]
+[ Selecting Data ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Selecting-Data)
 
-[[ Changing Data ]]
+[ Changing Data ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Changing-Data)
 
-[[ Dynamic Views ]]
+[ Dynamic Views ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Dynamic-Views)
 
 # Web API
 
-[[ Getting Started ]]
+[ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Web-API-Getting-Started)
