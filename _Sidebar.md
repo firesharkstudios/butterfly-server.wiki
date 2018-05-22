@@ -1,6 +1,6 @@
 # Database
 
-[[ Getting Started ]]
+[ Database - Getting Started ]()
 
 [[ Selecting Data ]]
 
