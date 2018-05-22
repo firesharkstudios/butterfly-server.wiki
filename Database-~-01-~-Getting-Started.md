@@ -101,4 +101,4 @@ namespace ConsoleApp1 {
 ```
 # API Documentation
 
-See [here](https://firesharkstudios.github.io/Butterfly-SPA-Backend/Butterfly.Core#butterflycoredatabase-namespace)
+See [here](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycoredatabase-namespace)
