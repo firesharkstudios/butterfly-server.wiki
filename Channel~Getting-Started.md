@@ -23,16 +23,13 @@ namespace ConsoleApp3 {
         static void Main(string[] args) {
             // Listen for WebSocket requests on port 8000 and path /listen
             var channelServer = new EmbedIOChannelServer(new Unosquare.Labs.EmbedIO.WebServer(8000));
-            var channelRoute = channelServer.RegisterRoute("/listen");
-
-            // When a client subscribes to test-subscription, send back "Hello World"
-            channelRoute.RegisterChannel(
-                "test-subscription", 
-                handler: (vars, channel) => {
-                    channel.Queue("Custom Message Type", "Hello World");
-                    return null;
-                }
-            );
+            // Listen for subscribe requests...
+            // - The handler must return an IDisposable object (gets disposed when the channel is unsubscribed)
+            // - The handler can push data to the client by calling channel.Queue()
+            channelServer.OnSubscribe("todos", (vars, channel) => {
+                return database.CreateAndStartDynamicView("todo", dataEventTransaction => channel.Queue(dataEventTransaction));
+            });
+            channelServer.Start();
         }
     }
 }
