@@ -2,7 +2,7 @@
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Channel~Getting-Started)
 
-[ API Documentation ](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycorechannel-namespace)
+[ API Documentation ](https://github.com/firesharkstudios/butterfly-server-dotnet/tree/master/docs/Butterfly.Core.Channel)
 
 # Database
 
@@ -14,10 +14,10 @@
 
 [ Dynamic Views ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Database~Dynamic-Views)
 
-[ API Documentation ](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycoredatabase-namespace)
+[ API Documentation ](https://github.com/firesharkstudios/butterfly-server-dotnet/tree/master/docs/Butterfly.Core.Database)
 
 # Web API
 
 [ Getting Started ](https://github.com/firesharkstudios/Butterfly-SPA-Server/wiki/Web-API~Getting-Started)
 
-[ API Documentation ](https://firesharkstudios.github.io/Butterfly-SPA-Server/Butterfly.Core#butterflycorewebapi-namespace)
+[ API Documentation ](https://github.com/firesharkstudios/butterfly-server-dotnet/tree/master/docs/Butterfly.Core.WebApi)
